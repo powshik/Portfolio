@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+/* ============================================================
+   DESIGN TOKENS — "Signal" system
+   A dark-luxury, deep-space palette built around one idea:
+   a single glowing thread of signal moving through a void.
+   ============================================================ */
+:root {
+  /* Base */
+  --void: #05060a;
+  --void-deep: #020207;
+  --panel: #0a0e1a;
+  --panel-raised: #0d1220;
+  --line: rgba(232, 234, 242, 0.08);
+  --line-strong: rgba(232, 234, 242, 0.16);
+
+  /* Ink */
+  --ink: #e8eaf2;
+  --ink-dim: #8b92a8;
+  --ink-faint: #565d73;
+
+  /* Signal accents */
+  --signal-blue: #4c7cff;
+  --signal-violet: #8b5cf6;
+  --signal-cyan: #5eead4;
+  --signal-blue-soft: rgba(76, 124, 255, 0.14);
+  --signal-violet-soft: rgba(139, 92, 246, 0.14);
+  --signal-cyan-soft: rgba(94, 234, 212, 0.14);
+
+  /* Type */
+  --font-display: var(--font-geist-sans), "Geist", -apple-system, sans-serif;
+  --font-body: var(--font-geist-sans), "Geist", -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, monospace;
+
+  /* Motion */
+  --ease-signal: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-liquid: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@theme inline {
+  --color-void: var(--void);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-ink-dim: var(--ink-dim);
+  --color-signal-blue: var(--signal-blue);
+  --color-signal-violet: var(--signal-violet);
+  --color-signal-cyan: var(--signal-cyan);
+  --font-sans: var(--font-display);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--void);
+  color-scheme: dark;
+}
+
+body {
+  background: var(--void);
+  color: var(--ink);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--signal-blue);
+  color: var(--void);
+}
+
+/* Custom scrollbar — thin signal line */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--signal-blue), var(--signal-violet));
+  border-radius: 999px;
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ============================================================
+   Utility layer — glass, glow, type treatments
+   ============================================================ */
+.glass {
+  background: linear-gradient(
+    160deg,
+    rgba(232, 234, 242, 0.06),
+    rgba(232, 234, 242, 0.015)
+  );
+  border: 1px solid var(--line);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+}
+
+.glass-strong {
+  background: linear-gradient(
+    160deg,
+    rgba(232, 234, 242, 0.09),
+    rgba(232, 234, 242, 0.02)
+  );
+  border: 1px solid var(--line-strong);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+}
+
+.text-gradient-signal {
+  background: linear-gradient(
+    100deg,
+    var(--signal-cyan) 0%,
+    var(--signal-blue) 45%,
+    var(--signal-violet) 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.glow-blue {
+  box-shadow: 0 0 40px -10px rgba(76, 124, 255, 0.5);
+}
+.glow-violet {
+  box-shadow: 0 0 40px -10px rgba(139, 92, 246, 0.5);
+}
+
+.noise-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.vignette {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 45%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal-cyan);
+  outline-offset: 3px;
+}
